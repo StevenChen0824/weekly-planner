@@ -299,19 +299,20 @@ MVP 只包含以下 6 個核心模組：
 
 | 資料表 | 說明 |
 |--------|------|
-| profiles | 使用者帳號資料（匿名模式無紀錄，升級帳號後建立） |
-| user_settings | 使用者個人化設定（匿名與會員皆有） |
-| categories | 事件分類（顏色、名稱） |
-| availability_rules | 固定不可用時段規則 |
-| events | 行程事件 |
+| `profiles` | 使用者帳號資料（匿名與會員皆有，新 user 建立時由 trigger 自動建立） |
+| `user_settings` | 使用者個人化設定（含時區、週起始日、顯示範圍、空檔門檻） |
+| `calendar_categories` | 事件分類（顏色、名稱） |
+| `unavailable_blocks` | 固定不可用時段規則 |
+| `calendar_events` | 行程事件 |
+| `event_recurrence_rules` | 重複排程規則（schema 預建，Phase 2 啟用） |
 
-所有資料表以 `auth.uid()` 作為資料隔離依據，並搭配 Supabase RLS 政策確保每位使用者（匿名或會員）只能存取自己的資料。`profiles` 表在匿名模式下無紀錄，但 schema 需預先建立以支援未來帳號升級流程。
+所有資料表以 `auth.uid()` 作為資料隔離依據，並搭配 Supabase RLS 政策確保每位使用者（匿名或會員）只能存取自己的資料。匿名使用者也會有 `profiles` 記錄（`account_type = 'anonymous'`），這是資料模型的 anchor，升級時不會更換。
 
 **可延後資料表**
 
 | 資料表 | 延後原因 |
 |--------|---------|
-| event_overrides | MVP 先不處理 recurring 單次例外修改，待 Phase 2 補上 |
+| `event_occurrence_overrides` | MVP 先不處理 recurring 單次例外修改，待 Phase 2 補上 |
 
 ---
 
