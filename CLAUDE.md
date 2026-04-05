@@ -190,14 +190,34 @@ main.dart
 
 > 不需要每次都讀全部，根據任務類型選擇性讀取。
 
+### 規劃文件
+
 | 文件 | 路徑 | 何時讀 |
 |------|------|--------|
 | PRD（產品需求） | `docs/planning/PRD.md` | 討論功能邊界、不確定某需求是否在 scope 時 |
 | MVP 定義 | `docs/planning/MVP.md` | 評估某功能是否屬於 MVP、phase 確認時 |
+
+### 架構文件
+
+| 文件 | 路徑 | 何時讀 |
+|------|------|--------|
 | 技術架構 | `docs/architecture/TECH_ARCH.md` | 新增 feature、決策技術方向、跨層溝通設計時 |
 | 資料庫 Schema | `docs/architecture/DB_SCHEMA.md` | 修改 DB table、RLS 政策、新增欄位時（修改後也要更新此檔） |
 | 週視圖狀態機 | `docs/architecture/WEEK_VIEW_STATE_MACHINE.md` | 任何 drag / resize / tap create / rollback 互動相關修改前 |
-| Epic 計畫 | `docs/epics/EPIC_PLAN.md` | 規劃新 epic、確認任務優先序、sprint 拆票時 |
+
+### Epic 與 Story 文件
+
+| 文件 | 路徑 | 用途 |
+|------|------|------|
+| Epic 計畫（全景） | `docs/epics/EPIC_PLAN.md` | 6 個 Epics、39 Tickets 的完整規劃、風險評估、全局時程 |
+| Epic Implementation Plan | `docs/epics/EPIC-XX-IMPLEMENTATION-PLAN.md` | 索引頁面，指向各個 Story；執行順序、平行策略、進度追蹤 |
+| 單個 Story（完整細節） | `docs/stories/WP-XXX-*.md` | **執行 Ticket 時使用**。包含完整實作步驟、程式碼範例、驗收標準 |
+
+**工作流程：**
+1. 檢視 `docs/epics/EPIC_PLAN.md` → 了解全局計畫
+2. 檢視 `docs/epics/EPIC-01-IMPLEMENTATION-PLAN.md` → 了解 Epic 執行策略
+3. 執行時開啟 `docs/stories/WP-001-*.md` 等個別 Story 檔案
+4. 完成後回到 Implementation Plan 更新進度
 
 ---
 
