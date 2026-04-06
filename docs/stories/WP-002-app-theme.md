@@ -1,7 +1,7 @@
 # WP-002：AppTheme 系統建立
 
 > **EPIC：** EPIC-01 Foundation & Bootstrap
-> **Story Points：** 3 | **Wave：** 2 | **前置依賴：** WP-001 | **狀態：** ⬜ Pending
+> **Story Points：** 3 | **Wave：** 2 | **前置依賴：** WP-001 | **狀態：** ✅ Done
 
 ## 摘要
 

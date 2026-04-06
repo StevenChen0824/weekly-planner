@@ -590,7 +590,8 @@ MVP 優先用：Supabase Dart SDK、table query、RPC（用於複雜統計或 re
 - 匿名狀態下，`auth.currentUser?.isAnonymous == true`
 - 升級後，`isAnonymous` 變為 `false`，`email` 欄位填入
 - App 不需要感知底層 UUID 的存在，統一透過 `auth.currentUser` 取得身份
-- `profiles` 表只在升級後建立紀錄，MVP 匿名模式下不需要
+- `profiles` 與 `user_settings` 由 DB trigger（`handle_new_user`）在每個 auth user 建立時**自動**插入，包含匿名 user
+- 前端**不**手動 upsert `profiles`，只呼叫 `signInAnonymously()` 後直接讀取 session
 
 ### 19.3 資料隔離原則
 

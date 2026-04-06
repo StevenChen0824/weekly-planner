@@ -1,7 +1,7 @@
 # WP-006：Supabase 連線初始化
 
 > **EPIC：** EPIC-01 Foundation & Bootstrap
-> **Story Points：** 2 | **Wave：** 3 | **前置依賴：** WP-004 | **狀態：** ⬜ Pending
+> **Story Points：** 2 | **Wave：** 3 | **前置依賴：** WP-004 | **狀態：** ✅ Done
 
 ## 摘要
 

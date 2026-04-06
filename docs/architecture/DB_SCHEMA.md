@@ -690,6 +690,24 @@ create policy "unavailable_blocks_delete_own" on public.unavailable_blocks
 - 對應的 `event_recurrence_rules` 保留（cascade 在 hard delete 時才觸發）
 - 不建議 hard delete event，除非明確執行資料清理任務
 
+### 20.1 建議：建立 active_calendar_events View
+
+**問題：** `calendar_events` 的 RLS select policy 沒有過濾 `is_deleted = false`，任何遺漏 where 條件的查詢都會靜默回傳已刪除事件。
+
+**建議做法：** 建立 view 作為讀取層防護：
+
+```sql
+create view public.active_calendar_events as
+  select * from public.calendar_events
+  where is_deleted = false;
+```
+
+- **讀取操作**（週範圍查詢、recurrence 展開）使用 `active_calendar_events`
+- **寫入操作**（insert、soft delete update）仍直接操作 `calendar_events` 主表
+- View 會繼承主表的 RLS policy，不需要重新設定
+
+> MVP 初期若不建 view，所有 datasource query 必須明確加上 `.eq('is_deleted', false)` filter。
+
 ---
 
 ## 21. 類別刪除策略

@@ -1,7 +1,7 @@
 # WP-004：環境設定
 
 > **EPIC：** EPIC-01 Foundation & Bootstrap
-> **Story Points：** 2 | **Wave：** 2 | **前置依賴：** WP-001 | **狀態：** ⬜ Pending
+> **Story Points：** 2 | **Wave：** 2 | **前置依賴：** WP-001 | **狀態：** ✅ Done
 
 ## 摘要
 

@@ -1,7 +1,7 @@
 # WP-008：Feature Folder Scaffold
 
 > **EPIC：** EPIC-01 Foundation & Bootstrap
-> **Story Points：** 1 | **Wave：** 2 | **前置依賴：** WP-001 | **狀態：** ⬜ Pending
+> **Story Points：** 1 | **Wave：** 2 | **前置依賴：** WP-001 | **狀態：** ✅ Done
 
 ## 摘要
 

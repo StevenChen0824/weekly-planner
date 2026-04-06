@@ -1,6 +1,6 @@
 # CLAUDE.md — Weekly Planner 專案快速上手指引
 > 本文件是給 Claude Code 的專案基礎記憶，每次開發 session 開始前請先讀此文件，不需重新讀取所有文件。
-> 最後更新：2026-04-05
+> 最後更新：2026-04-06
 
 ---
 
@@ -18,10 +18,18 @@
 5. 發現 widget 中有時間邏輯、統計計算、可用時段推導時，**不要順手修改，先指出來**，討論後再決定是否回收。
 6. 修改 DB schema 或 RLS 政策時，必須同步更新 `docs/architecture/DB_SCHEMA.md`。
 7. 新增或修改 domain rule 時，必須同步補 unit test，不允許 rule 無 test 覆蓋。
+8. **實作過程中發現任何文件（stories、architecture、EPIC plan）與實際實作不一致時，必須在同一個 session 內更新對應文件**，不允許程式碼與文件長期不同步。影響範圍：
+   - 架構決策改變 → 更新 `docs/architecture/` 相關文件
+   - Story 流程或驗收標準改變 → 更新 `docs/stories/WP-XXX-*.md`
+   - EPIC 進度或執行策略改變 → 更新 `docs/epics/EPIC-XX-IMPLEMENTATION-PLAN.md`
 
 ### 程式碼生成後
-8. 執行 `flutter analyze` 確認無 warning，再交付。
-9. 若新增了 freezed / riverpod 相關 class，提醒執行 `dart run build_runner build --delete-conflicting-outputs`。
+9. 執行 `flutter analyze` 確認無 warning，再交付。
+10. 若新增了 freezed / riverpod 相關 class，提醒執行 `dart run build_runner build --delete-conflicting-outputs`。
+11. **一張 Story 的所有驗收標準通過後，必須立即將以下三個地方的狀態標記為 ✅ Done，不需等使用者提醒：**
+    - `docs/stories/WP-XXX-*.md` — header 中的 `**狀態：**` 欄位
+    - `docs/epics/EPIC-XX-IMPLEMENTATION-PLAN.md` — 執行狀態追蹤表中對應 ticket 欄位
+    - 若整個 Epic 的所有 tickets 皆完成，同步更新 Epic plan 的頂層 `狀態` 欄位
 
 ---
 
@@ -237,7 +245,7 @@ flutter test
 flutter analyze
 
 # Build Web
-flutter build web --release --web-renderer canvaskit
+flutter build web --release
 ```
 
 ---

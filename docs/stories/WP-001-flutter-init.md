@@ -4,7 +4,7 @@
 > **Overview Document：** `docs/epics/EPIC_PLAN.md`
 > **Implementation Plan：** `docs/epics/EPIC-01-IMPLEMENTATION-PLAN.md`
 >
-> **Story Points：** 2 | **Wave：** 1 | **前置依賴：** 無 | **狀態：** ⬜ Pending
+> **Story Points：** 2 | **Wave：** 1 | **前置依賴：** 無 | **狀態：** ✅ Done
 
 ---
 
@@ -32,7 +32,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.3.0 <4.0.0'
+  sdk: '>=3.5.0 <4.0.0'
 
 dependencies:
   flutter:
@@ -70,6 +70,9 @@ dev_dependencies:
   build_runner: ^2.4.12
   freezed: ^2.5.2
   json_serializable: ^6.8.0
+
+  # Testing
+  mocktail: ^1.0.4
 
 flutter:
   uses-material-design: true
@@ -121,11 +124,20 @@ linter:
     - avoid_print
     - prefer_const_constructors
     - prefer_const_declarations
+    - require_trailing_commas
+    - avoid_unnecessary_containers
+    - sized_box_for_whitespace
+    - use_decorated_box
+    - prefer_single_quotes
+    - sort_child_properties_last
 
 analyzer:
   errors:
     missing_return: error
     dead_code: warning
+  exclude:
+    - '**/*.g.dart'
+    - '**/*.freezed.dart'
 ```
 
 ### 6. 驗證

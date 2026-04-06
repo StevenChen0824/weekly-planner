@@ -1,6 +1,6 @@
 # EPIC-01：Foundation & Bootstrap — Implementation Plan
 
-> 版本：v2.0 | 狀態：Ready for Execution | 產生日期：2026-04-05
+> 版本：v2.1 | 狀態：✅ Completed | 產生日期：2026-04-05 | 完成日期：2026-04-06
 >
 > **Overview Document：** `docs/epics/EPIC_PLAN.md`
 > **Story Files Location：** `docs/stories/WP-001-*.md` 到 `WP-008-*.md`
@@ -16,7 +16,7 @@
 | Story Points 總計 | 17 pts |
 | 整體複雜度 | 🟢 Low |
 | 執行 Waves | 4 |
-| 狀態 | ⬜ Pending Execution |
+| 狀態 | ✅ Completed (2026-04-06) |
 
 ---
 
@@ -38,14 +38,14 @@
 
 | Ticket | 標題 | Points | 前置 | 狀態 |
 |--------|------|--------|------|------|
-| [WP-001](../stories/WP-001-flutter-init.md) | Flutter 專案初始化 + pubspec.yaml | 2 | — | ⬜ |
-| [WP-002](../stories/WP-002-app-theme.md) | AppTheme 系統建立 | 3 | WP-001 | ⬜ |
-| [WP-003](../stories/WP-003-app-router.md) | AppRouter 設定 | 2 | WP-002 | ⬜ |
-| [WP-004](../stories/WP-004-environment-config.md) | 環境設定 | 2 | WP-001 | ⬜ |
-| [WP-005](../stories/WP-005-core-utilities.md) | Core 工具建立 | 2 | WP-001 | ⬜ |
-| [WP-006](../stories/WP-006-supabase-init.md) | Supabase 連線初始化 | 2 | WP-004 | ⬜ |
-| [WP-007](../stories/WP-007-anonymous-auth.md) | 匿名 Auth 初始化 | 3 | WP-006 | ⬜ |
-| [WP-008](../stories/WP-008-feature-scaffold.md) | Feature Folder Scaffold | 1 | WP-001 | ⬜ |
+| [WP-001](../stories/WP-001-flutter-init.md) | Flutter 專案初始化 + pubspec.yaml | 2 | — | ✅ |
+| [WP-002](../stories/WP-002-app-theme.md) | AppTheme 系統建立 | 3 | WP-001 | ✅ |
+| [WP-003](../stories/WP-003-app-router.md) | AppRouter 設定 | 2 | WP-002 | ✅ |
+| [WP-004](../stories/WP-004-environment-config.md) | 環境設定 | 2 | WP-001 | ✅ |
+| [WP-005](../stories/WP-005-core-utilities.md) | Core 工具建立 | 2 | WP-001 | ✅ |
+| [WP-006](../stories/WP-006-supabase-init.md) | Supabase 連線初始化 | 2 | WP-004 | ✅ |
+| [WP-007](../stories/WP-007-anonymous-auth.md) | 匿名 Auth 初始化 | 3 | WP-006 | ✅ |
+| [WP-008](../stories/WP-008-feature-scaffold.md) | Feature Folder Scaffold | 1 | WP-001 | ✅ |
 
 **進度更新方式：** 每完成一張 ticket，更新上方狀態欄（⬜ Pending → 🟦 In Progress → ✅ Done）
 

@@ -1,0 +1,22 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    - always_use_package_imports
+    - avoid_print
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - require_trailing_commas
+    - avoid_unnecessary_containers
+    - sized_box_for_whitespace
+    - use_decorated_box
+    - prefer_single_quotes
+    - sort_child_properties_last
+
+analyzer:
+  errors:
+    missing_return: error
+    dead_code: warning
+  exclude:
+    - '**/*.g.dart'
+    - '**/*.freezed.dart'
